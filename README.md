@@ -138,6 +138,12 @@ These are **sample inputs**, not hidden templates or upstream dependencies.
 - It should not be used to rewrite someone else’s `README`, `SKILL.md`, or prompts with superficial edits.
 - The intended output is a stronger, cleaner, more original next project.
 
+## Contributing
+
+Contributions are welcome, especially for better repo classification, stronger AI surface detection, safer originality guardrails, and clearer teardown outputs.
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution scope, reporting guidance, and the lightweight release rhythm used by this repository.
+
 ## Keywords
 
 `AI repository analysis` · `agent workflow` · `GitHub project teardown` · `Codex skill` · `product structure` · `prompt engineering` · `skill design`
