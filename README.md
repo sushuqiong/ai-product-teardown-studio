@@ -58,7 +58,7 @@ flowchart LR
 | `scripts/repo_inventory.py` | Classify repository structure, languages, frameworks, deployment/storage signals |
 | `scripts/feature_signal_scan.py` | Detect AI/product/workflow signals such as skills, modes, MCP, approval loops, and scraping |
 | `scripts/teardown_report_builder.py` | Generate a four-part teardown report |
-| `references/` | Classification rules, teardown method, AI surface audit, reusable patterns, originality rules, and output templates |
+| `references/` | Classification rules, teardown method, AI surface audit, reusable patterns, example prompts, sample outputs, originality rules, and output templates |
 | `agents/openai.yaml` | UI metadata for the skill |
 
 ## Quick start: inspect a repository
@@ -90,6 +90,15 @@ python .\scripts\teardown_report_builder.py `
   "C:\path\to\repo\career-ops"
 ```
 
+## Example use cases
+
+| Situation | Recommended command or prompt | What you should get back |
+|---|---|---|
+| You found a polished AI app repo and want to understand the product | `python .\scripts\repo_inventory.py "C:\path\to\job-tracker"` | A classification and structural inventory |
+| You want to know where AI is actually wired into the workflow | `python .\scripts\feature_signal_scan.py "C:\path\to\matchbook"` | AI surface signals, approval loops, runtime clues |
+| You want a clean four-part teardown | `python .\scripts\teardown_report_builder.py "C:\path\to\career-ops"` | Product summary, AI surface map, reusable patterns, original skill direction |
+| You want Codex to compare two repos | `Use $ai-product-teardown-studio Compare these two repositories...` | Shared patterns, product philosophy differences, originality-safe reuse ideas |
+
 ## Use as a Codex skill
 
 Clone or copy this repository into your local Codex skills directory, then invoke:
@@ -116,6 +125,11 @@ Use $ai-product-teardown-studio 从 matchbook 提炼一个 human-in-the-loop app
 Use $ai-product-teardown-studio 基于 job-tracker、career-ops、alibi-day-tracker 这些样本，给我一个原创性更强的个人 skill 草案。
 ```
 
+More examples:
+
+- [Example prompts](./references/example-prompts.md)
+- [Sample teardown output](./references/sample-teardown-output.md)
+
 ## Sample repository interpretations
 
 - `job-tracker` → typically an **AI application repo**
@@ -124,6 +138,30 @@ Use $ai-product-teardown-studio 基于 job-tracker、career-ops、alibi-day-trac
 - `matchbook` → typically a **business automation agent project with approval logic**
 
 These are **sample inputs**, not hidden templates or upstream dependencies.
+
+## What a strong teardown should contain
+
+A useful teardown is not just a label like “this is an AI app.” It should usually answer:
+
+1. **What kind of repo this is**
+2. **How the user enters the product**
+3. **Where state, data, and deployment live**
+4. **Where AI actually changes the workflow**
+5. **Which patterns are reusable**
+6. **Which parts are too repo-specific to copy**
+7. **What a stronger original follow-up skill or product could look like**
+
+If the output does not reach those seven points, it is probably still too shallow.
+
+## Common failure modes
+
+- Treating every repo with prompts as a skill repo
+- Listing frameworks without explaining why they matter to the product
+- Confusing documentation AI with runtime AI
+- Copying naming, modes, or README positioning too closely
+- Skipping originality boundaries when turning insights into a new skill draft
+
+The references folder is meant to help avoid these mistakes.
 
 ## Privacy and safety
 
@@ -143,6 +181,17 @@ These are **sample inputs**, not hidden templates or upstream dependencies.
 Contributions are welcome, especially for better repo classification, stronger AI surface detection, safer originality guardrails, and clearer teardown outputs.
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for contribution scope, reporting guidance, and the lightweight release rhythm used by this repository.
+
+## Reading path
+
+If you are new to the project, this is the fastest path:
+
+1. Read [SKILL.md](./SKILL.md)
+2. Read [references/intake-classification.md](./references/intake-classification.md)
+3. Read [references/product-teardown-method.md](./references/product-teardown-method.md)
+4. Skim [references/example-prompts.md](./references/example-prompts.md)
+5. Skim [references/sample-teardown-output.md](./references/sample-teardown-output.md)
+6. Run the scripts on one real repository
 
 ## Keywords
 
