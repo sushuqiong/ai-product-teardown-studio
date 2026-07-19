@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.2 - 2026-07-19
+
+- Refreshed the repository cover graphic to make the project identity and workflow clearer on GitHub
+- Added `references/example-prompts.md` with stronger prompt starting points
+- Added `references/sample-teardown-output.md` to show what a good teardown should look like
+- Added `references/faq-troubleshooting.md` to answer common first-use questions
+- Expanded the README with example use cases, stronger output expectations, and a clearer reading path
+
 ## v0.1.1 - 2026-07-19
 
 - Added `CONTRIBUTING.md` with issue, pull request, privacy, and scope guidance
