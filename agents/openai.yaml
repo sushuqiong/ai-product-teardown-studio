@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Product Teardown Studio"
+  short_description: "Break down AI repositories and turn patterns into original skill ideas"
+  default_prompt: "Use $ai-product-teardown-studio to classify this repository, map its product structure and AI surfaces, extract reusable patterns, and draft an originality-safe new skill without copying source wording."

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+*.bak
+reports/
+output/
+*.scan.json
+*.teardown.json
+*.teardown.md
