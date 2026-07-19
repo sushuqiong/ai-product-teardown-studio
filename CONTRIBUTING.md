@@ -77,3 +77,8 @@ This repo uses a lightweight release cadence:
 - Minor releases for meaningful workflow or output improvements
 
 When changing public behavior, add a short changelog entry.
+
+For release copy, start from:
+
+- `.github/release-template.md`
+- `references/release-process.md`

@@ -58,7 +58,7 @@ flowchart LR
 | `scripts/repo_inventory.py` | Classify repository structure, languages, frameworks, deployment/storage signals |
 | `scripts/feature_signal_scan.py` | Detect AI/product/workflow signals such as skills, modes, MCP, approval loops, and scraping |
 | `scripts/teardown_report_builder.py` | Generate a four-part teardown report |
-| `references/` | Classification rules, teardown method, AI surface audit, reusable patterns, example prompts, sample outputs, FAQ/troubleshooting, originality rules, and output templates |
+| `references/` | Classification rules, teardown method, AI surface audit, reusable patterns, example prompts, sample outputs, FAQ/troubleshooting, release process, originality rules, and output templates |
 | `agents/openai.yaml` | UI metadata for the skill |
 
 ## Quick start: inspect a repository
@@ -130,6 +130,7 @@ More examples:
 - [Example prompts](./references/example-prompts.md)
 - [Sample teardown output](./references/sample-teardown-output.md)
 - [FAQ / troubleshooting](./references/faq-troubleshooting.md)
+- [Release process](./references/release-process.md)
 
 ## Sample repository interpretations
 
@@ -193,7 +194,8 @@ If you are new to the project, this is the fastest path:
 4. Skim [references/example-prompts.md](./references/example-prompts.md)
 5. Skim [references/sample-teardown-output.md](./references/sample-teardown-output.md)
 6. Read [references/faq-troubleshooting.md](./references/faq-troubleshooting.md)
-7. Run the scripts on one real repository
+7. Skim [references/release-process.md](./references/release-process.md)
+8. Run the scripts on one real repository
 
 ## Keywords
 
