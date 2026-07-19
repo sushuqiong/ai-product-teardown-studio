@@ -58,7 +58,7 @@ flowchart LR
 | `scripts/repo_inventory.py` | Classify repository structure, languages, frameworks, deployment/storage signals |
 | `scripts/feature_signal_scan.py` | Detect AI/product/workflow signals such as skills, modes, MCP, approval loops, and scraping |
 | `scripts/teardown_report_builder.py` | Generate a four-part teardown report |
-| `references/` | Classification rules, teardown method, AI surface audit, reusable patterns, example prompts, sample outputs, originality rules, and output templates |
+| `references/` | Classification rules, teardown method, AI surface audit, reusable patterns, example prompts, sample outputs, FAQ/troubleshooting, originality rules, and output templates |
 | `agents/openai.yaml` | UI metadata for the skill |
 
 ## Quick start: inspect a repository
@@ -129,6 +129,7 @@ More examples:
 
 - [Example prompts](./references/example-prompts.md)
 - [Sample teardown output](./references/sample-teardown-output.md)
+- [FAQ / troubleshooting](./references/faq-troubleshooting.md)
 
 ## Sample repository interpretations
 
@@ -191,7 +192,8 @@ If you are new to the project, this is the fastest path:
 3. Read [references/product-teardown-method.md](./references/product-teardown-method.md)
 4. Skim [references/example-prompts.md](./references/example-prompts.md)
 5. Skim [references/sample-teardown-output.md](./references/sample-teardown-output.md)
-6. Run the scripts on one real repository
+6. Read [references/faq-troubleshooting.md](./references/faq-troubleshooting.md)
+7. Run the scripts on one real repository
 
 ## Keywords
 
