@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://www.python.org/"><img alt="Python" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white"></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/github/license/sushuqiong/ai-product-teardown-studio"></a>
+  <a href="https://github.com/sushuqiong/ai-product-teardown-studio/releases"><img alt="Release" src="https://img.shields.io/github/v/release/sushuqiong/ai-product-teardown-studio"></a>
   <a href="https://github.com/sushuqiong/ai-product-teardown-studio/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/sushuqiong/ai-product-teardown-studio?style=social"></a>
   <a href="./SKILL.md"><img alt="Codex Skill" src="https://img.shields.io/badge/Codex-Skill-111827"></a>
 </p>
