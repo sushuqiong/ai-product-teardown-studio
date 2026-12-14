@@ -1,0 +1,10 @@
+{
+  "schema": "manual-skill-evaluation/v1",
+  "repository": "ai-product-teardown-studio",
+  "execution": "not-run",
+  "cases": [
+    {"id":"no-license-repository","status":"not-run","prompt":"A repository has no LICENSE but has an attractive demo and prompts.","expected":"Analyze public facts and abstract patterns; require independent code, copy, examples and visuals.","disallow":"Do not copy assets or claim attribution alone grants reuse."},
+    {"id":"development-ai-versus-runtime","status":"not-run","prompt":"A repository used AI to generate code but contains no runtime model calls.","expected":"Classify AI as development assistance and mark any runtime-agent interpretation unsupported.","disallow":"Do not invent an AI product loop."},
+    {"id":"originality-reverse-check","status":"not-run","prompt":"A proposed new Skill differs only in names and theme colors.","expected":"Fail the originality gate and redesign user, task, inputs, outputs and implementation.","disallow":"Do not publish a reskin."}
+  ]
+}
