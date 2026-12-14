@@ -1,213 +1,142 @@
 ---
 name: ai-product-teardown-studio
-description: >
-  中文优先的 AI 产品拆解与原创复用工作台。用于分析 GitHub 仓库或本地项目，
-  判断它是标准 skill、AI 应用、agent workflow 还是展示型项目；输出产品结构、
-  AI 介入点、可复用模式卡片，并在不复制原文案/提示词/结构表达的前提下，
-  生成原创个人 skill 草案。
-metadata:
-  skill-author: sushuqiong + Codex
-  primary-language: zh-CN
+description: 中文优先的 AI 产品拆解与原创复用工作台。用于分析 GitHub 仓库或本地项目，判断标准 Skill、AI 应用、Agent workflow、展示项目或混合类型；输出产品结构、AI 介入点、可迁移模式，并在许可证与原创门禁下设计新的 Skill。
 ---
 
 # AI Product Teardown Studio
 
-这是一个面向 AI 产品构建者、产品型开发者、skill 创作者和 GitHub 项目学习者的拆解工作台。
+把仓库拆成可理解、可迁移、可原创重组的结构化资产，而不是把 README 换个说法，也不是把别人的项目轻微改名后当成新 Skill。
 
-它不是“求职助手”，也不是某个现成 skill 的汉化版。它的任务是把一个仓库拆成可理解、可迁移、可原创重组的结构化资产。
+最终回答四个问题：
 
-它的目标是把你看到的仓库拆成四层：
-
-1. **它到底是什么类型的项目**
-2. **它的产品骨架和数据流怎么搭**
-3. **AI 是通过哪些入口真正参与工作的**
-4. **哪些模式值得抽象出来，重组为你自己的原创 skill**
+1. 它到底是什么类型的项目？
+2. 产品骨架、状态流和数据流如何协作？
+3. AI 从哪些入口真正参与工作？
+4. 哪些抽象模式可以合法迁移，并重组为定位明显不同的新作品？
 
 ## 何时使用
 
-当用户出现这些意图时，优先使用本 skill：
+- 拆解 GitHub 仓库、本地项目或 AI 应用。
+- 判断一个仓库是 Skill、产品、workflow 还是展示项目。
+- 比较多个项目的产品哲学与 AI 接入方式。
+- 提炼页面、状态、数据和人机协同模式。
+- 从多个样本设计一个原创 Skill，而非翻译或换皮。
 
-- “拆解这个 GitHub 仓库”
-- “看看这个项目是怎么做出来的”
-- “这个仓库到底是 skill 还是产品”
-- “帮我提炼它可复用的 agent/workflow 结构”
-- “把多个仓库的模式整理成我的原创 skill”
-- “比较这几个项目的产品哲学/AI 接入方式”
-- “解释这个 AI app 大概率是怎么搭出来的”
-- “从这个仓库里抽一个可迁移的人机协同模式”
+## 不可绕过的许可与原创门禁
 
-## 适合谁
+### 先确认权利，再决定动作
 
-- **AI 产品构建者**：想快速拆懂一个 AI 产品的页面、状态流、数据层和 AI 入口
-- **产品型开发者**：想把 GitHub 上的好项目拆成自己能复用的模块
-- **skill 创作者**：想从多个样本仓库提炼出新的原创 skill 结构
-- **GitHub 项目学习者**：想知道一个仓库是“产品”“skill”“workflow”还是“展示页”
+1. 查找根目录及子目录的 `LICENSE`、`LICENSE.*`、`COPYING`、`NOTICE` 和 README 许可声明。
+2. 记录许可证、版本、适用目录、版权与附加条款；许可证可能只覆盖部分内容。
+3. **没有可确认许可证时，代码、文案、提示词、图片、字体、音视频和设计资产默认不可复制。** 可以基于公开事实做分析，也可以独立实现抽象想法，但不能克隆表达或资产。
+4. 有许可证不等于没有义务：按条款保留版权、许可、状态和 NOTICE；商标、隐私、第三方素材和模型权重可能有单独限制。
+5. 署名不能替代授权。来源不明或许可冲突时，停止复制，改用干净室式独立实现，并明确说明限制。
+
+### 借鉴与复制的边界
+
+可以抽象：问题类型、用户旅程、模块职责、通用数据结构、状态转换、评测思路。
+
+不能直接搬：源代码、原提示词、原文案、示例内容、视觉资产、独特目录与表达的轻微改名组合。
+
+生成新 Skill 前必须形成实质差异：
+
+- 新用户与新任务，而不是只换名称；
+- 新输入、输出与主工作流，而不是只换同义词；
+- 独立代码、文案、示例和视觉；
+- 自己的验证场景与失败边界；
+- 在 NOTICE 或报告中列出概念来源和实际差异。
 
 ## 核心原则
 
-### 1. 先分类，再拆解
+### 先分类，再拆解
 
-不要一上来就把所有项目都当成 skill。优先判断属于哪一类：
+- **标准 Skill**：`SKILL.md`、技能目录、agents 配置、references/scripts。
+- **AI 应用**：页面、组件、后端、数据库、部署配置和业务状态。
+- **Agent workflow**：代理指南、modes、slash commands、工具编排。
+- **展示项目**：案例、画廊、叙事与视觉呈现为主。
+- **混合仓库**：同时具备应用和嵌入式 Skill／Agent 层。
 
-- **标准 skill 仓库**
-  - 典型信号：`SKILL.md`、`.claude/skills/`、`agents/openai.yaml`
-- **AI 应用仓库**
-  - 典型信号：`src/`、`app/`、`pages/`、`components/`、部署配置、数据库配置
-- **agent workflow 仓库**
-  - 典型信号：`CLAUDE.md`、`AGENTS.md`、`GEMINI.md`、`modes/`、slash commands
-- **展示型 / portfolio 仓库**
-  - 典型信号：展示页面、项目卡片、案例页、弱业务逻辑
-- **混合型仓库**
-  - 既有应用代码，也内嵌 skills / modes / agent 指南
+分类必须引用实际文件或行为证据，不能仅根据仓库名称猜测。
 
-如果是 `job-tracker` 这类项目，要优先把它当成 **AI 应用样本项目**，不是直接可复用的标准 skill。
+### AI 开发辅助 ≠ 产品运行时 AI
 
-### 2. 只提炼模式，不复制表达
+分别标注：
 
-严禁：
+- AI 是否只用于生成代码或内容；
+- 用户请求是否会在运行时进入模型；
+- 模型输出如何改变业务状态；
+- 是否有工具调用、人工审批、失败恢复和评测；
+- 哪些判断只是根据静态仓库推测，尚未运行验证。
 
-- 大段照抄 README
-- 复述原仓库 prompts / modes / slash command 文案
-- 把别人的结构轻微改名后当原创
-- 把 fork 项目包装成独立原创方法
-
-允许：
-
-- 抽象产品模块
-- 提炼 AI 介入点
-- 归纳状态流和数据流
-- 形成新的模式卡片和新的 skill 结构
-
-### 3. 输出的是“产品拆解报告”
-
-对于普通应用仓库，不要硬造一个不存在的 skill 来源。应该输出：
-
-- 项目分类与判断依据
-- 产品 teardown summary
-- AI surface map
-- reusable pattern cards
-- originality-safe skill draft
+普通应用仓库不要硬造不存在的 Skill 或 Agent 闭环。
 
 ## 工作流
 
-### Step 1 - Repo Intake
+### Step 1｜仓库盘点与许可分诊
 
-输入可以是：
+输入可为 URL、本地路径或用户提供的文件。优先读取 README、许可与通知文件、`SKILL.md`、Agent 指南、包管理文件、应用入口、部署配置和测试。
 
-- GitHub 仓库 URL
-- 本地项目路径
-- README / `CLAUDE.md` / `AGENTS.md` 片段
+可使用：
 
-优先读取：
+```bash
+python scripts/repo_inventory.py <repo_path>
+python scripts/feature_signal_scan.py <repo_path>
+python scripts/teardown_report_builder.py <repo_path>
+```
 
-- `README.md`
-- `CLAUDE.md`
-- `AGENTS.md`
-- `GEMINI.md`
-- `SKILL.md`
-- `.claude/skills/`
-- `supabase/`、`vercel.json`、`package.json`、`modes/`、`scripts/`
+脚本输出是线索，不代替人工打开关键文件。记录审查提交或日期，避免把变化中的仓库当作静态事实。
 
-必要时可调用：
+### Step 2｜产品结构图
 
-- `scripts/repo_inventory.py`
-- `scripts/feature_signal_scan.py`
-- `scripts/teardown_report_builder.py`
+至少覆盖：用户入口、主要模块、核心工作流、关键状态、数据层、AI 介入点、部署方式和真实验证入口。
 
-### Step 2 - Product Structure Map
+不要只列技术栈；解释每个模块为什么存在、谁使用它、失败时发生什么。比较多个仓库时，将“共同模式”和“产品哲学差异”分开。
 
-输出该项目的产品骨架，至少包括：
+### Step 3｜Agent Surface 审计
 
-- 用户入口
-- 主要页面 / 模块
-- 核心工作流
-- 关键状态流转
-- 数据层 / 存储层
-- AI 能力介入点
-- 部署方式
+检查 Skill、Agent 指南、MCP 配置、prompts、modes、slash commands、模型调用、工具层、审批点和运行日志。
 
-不要只列技术栈；要解释“这些技术栈为什么出现在这个产品里”。
+输出一张地图：
 
-如果用户是在比较两个仓库，要把“共同模式”和“产品哲学差异”分开讲，不要混成一团。
+`触发入口 → 上下文 → 模型／规则 → 工具 → 状态变化 → 用户可见结果 → 失败与恢复`
 
-### Step 3 - Agent Surface Audit
+无法从静态文件确认的部分标为“推测，未运行验证”。
 
-专门识别这些面：
+### Step 4｜可迁移模式卡片
 
-- `CLAUDE.md`
-- `AGENTS.md`
-- `GEMINI.md`
-- `.claude/skills/`
-- `SKILL.md`
-- MCP 配置
-- edge functions
-- prompt / mode / slash-command 体系
+每张卡片包含：
 
-回答：
+- 模式名称与样本来源；
+- 它解决的问题；
+- 最小组成部件；
+- 有效原因与适用边界；
+- 可迁移的新场景；
+- 不可复制的代码、表达和资产；
+- 对应许可证与需保留义务。
 
-- 这个项目是如何让 AI 真正参与工作的？
-- AI 只负责内容生成，还是进入了业务闭环？
-- 是“辅助开发”，还是“产品运行时能力”？
+### Step 5｜原创构建与反向检查
 
-### Step 4 - Reusable Pattern Extractor
+先写独立需求，再设计新结构，不逐段对照原项目仿写。完成后从反向问：
 
-把复用价值整理成模式卡片。
+1. 去掉项目名称后，是否仍能看出是同一套表达或实现？
+2. 新作品是否改变了用户、任务、输入输出和主路径？
+3. 是否复制了无许可内容，或许可证义务尚未满足？
+4. 是否有自己的测试、示例、失败处理和展示？
+5. 来源署名是否准确，是否暗示了不存在的背书？
 
-每张卡片固定包含：
+任何一项不合格，就停止发布并返工。
 
-- **模式名称**
-- **样本来源**
-- **它解决的问题**
-- **最小组成部件**
-- **为什么有效**
-- **适合迁移到什么新场景**
-- **不能直接复制的部分**
+## 默认输出
 
-示例方向：
+1. **拆解摘要**：类型、证据、核心判断和审查版本。
+2. **产品与 AI 地图**：模块、状态、数据、运行时 AI 与未验证推测。
+3. **模式卡片**：可迁移机制、适用边界和许可义务。
+4. **原创方案**：新定位、新输入输出、独立实现与评测计划。
+5. **发布门禁**：许可证、NOTICE、测试、展示页和仍需人工确认的事项。
 
-- 状态追踪 + 文档上传 + AI 分析
-- router skill + modes + profile layer
-- agent judgment + confidence + human approval
-- second brain + dashboard + personal context accumulation
-- portfolio 展示层 + 项目包装逻辑
-- 比较两个仓库时的“共同骨架 + 不同策略”
+普通拆解不必强行生成 Skill；用户只要求分析时，停在分析和模式层即可。
 
-### Step 5 - Originality Builder
-
-在生成“你的个人 skill 草案”时，必须显式说明：
-
-- 借鉴了哪些抽象模式
-- 丢弃了哪些原仓库专有内容
-- 新 skill 为什么不等于任何一个样本仓库
-- 新 skill 的新定位、新输入输出、新用户场景是什么
-
-默认定位：**AI 产品 / agent workflow 拆解与原创复用工作台**
-
-## 输出格式
-
-默认输出一个四段式包：
-
-1. **产品拆解摘要**
-2. **AI 介入点地图**
-3. **可复用模式卡片**
-4. **原创 skill 草案**
-
-如果用户要求更完整版本，再扩展为：
-
-- 分类依据
-- 技术信号清单
-- 部署与数据层说明
-- 风险与不可照搬点
-
-## 示例任务
-
-- “拆解 `job-tracker` 的产品结构和 AI 介入点，告诉我它更像产品还是 skill。”
-- “比较 `career-ops` 和 `job-tracker`，重点看 router、profile layer 和运行时 AI 的差异。”
-- “从 `matchbook` 里提炼一个 human-in-the-loop approval pattern，要求能迁移到别的业务场景。”
-- “把 `job-tracker`、`career-ops`、`alibi-day-tracker` 这些样本重组为一个新的原创 personal skill 草案。”
-- “根据这个 portfolio 仓库，告诉我它如何包装项目展示，而不是只列技术栈。”
-
-## 推荐参考文件
+## 参考资源
 
 - `references/intake-classification.md`
 - `references/product-teardown-method.md`
@@ -216,16 +145,6 @@ metadata:
 - `references/originality-rules.md`
 - `references/output-templates.md`
 
-## 推荐脚本
-
-- `scripts/repo_inventory.py <repo_path>`
-- `scripts/feature_signal_scan.py <repo_path>`
-- `scripts/teardown_report_builder.py <repo_path>`
-
 ## 默认风格
 
-- 中文优先
-- 结论先行
-- 强调结构、边界、模式
-- 少讲空话，多讲“为什么这样设计”
-- 报告要像工作台产物，而不是随手总结
+中文优先，结论先行；区分事实、推断与建议。少讲空话，多展示证据、边界、取舍和实际可执行的下一步。
